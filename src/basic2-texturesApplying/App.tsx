@@ -35,6 +35,7 @@ function GenericShaderMesh({
   textureURL:string,
 }) {
   const texture = useLoader(TextureLoader, textureURL)
+  const texturee = useLoader(TextureLoader, '/tex1.jpg')
 
   const material = new THREE.ShaderMaterial({
     fragmentShader,
@@ -42,6 +43,9 @@ function GenericShaderMesh({
     uniforms: {
         texture1:{
             value:texture
+        },
+        texture2:{
+          value:texturee
         }
     },
     side:THREE.DoubleSide,
